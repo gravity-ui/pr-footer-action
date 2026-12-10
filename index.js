@@ -20,10 +20,10 @@ function render(body, key, message) {
         '',
         '---',
         '',
-        `<sub>${Object.keys(state)
+        Object.keys(state)
             .sort((a, b) => rank(a) - rank(b))
             .map((k) => state[k])
-            .join(' · ')}</sub>`,
+            .join(' · '),
         END,
     ].join('\n');
     const rest = body.replace(BLOCK, '').trimEnd();
@@ -31,7 +31,11 @@ function render(body, key, message) {
 }
 
 module.exports = async ({github, context, core}, {number, key, message, delay = 3000}) => {
-    const pr = {owner: context.repo.owner, repo: context.repo.repo, pull_number: Number(number)};
+    const pr = {
+        owner: context.repo.owner,
+        repo: context.repo.repo,
+        pull_number: Number(number),
+    };
     // shortcut: read-modify-write without locking, verified and retried in case two workflows finish at once
     for (let attempt = 0; attempt < 3; attempt++) {
         const body = (await github.rest.pulls.get(pr)).data.body ?? '';
