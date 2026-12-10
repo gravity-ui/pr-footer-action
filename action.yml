@@ -1,0 +1,32 @@
+name: pr-footer-action
+
+description: Adds or updates an item in the one-line footer of a pull request description
+
+inputs:
+  github-token:
+    description: Token allowed to edit pull requests, usually a bot or GitHub App token
+    required: true
+  number:
+    description: Pull request number
+    required: true
+  key:
+    description: Item ID, unique per workflow (e.g. preview)
+    required: true
+  message:
+    description: Markdown shown for the item
+    required: true
+
+runs:
+  using: composite
+  steps:
+  - uses: actions/github-script@v9
+    env:
+      ACTION_PATH: ${{ github.action_path }}
+      NUMBER: ${{ inputs.number }}
+      KEY: ${{ inputs.key }}
+      MESSAGE: ${{ inputs.message }}
+    with:
+      github-token: ${{ inputs.github-token }}
+      script: |
+        const {NUMBER: number, KEY: key, MESSAGE: message} = process.env;
+        await require(`${process.env.ACTION_PATH}/index.js`)({github, context, core}, {number, key, message});
