@@ -5,7 +5,7 @@ end of a pull request description. Every workflow adds or updates only its own i
 description stays untouched.
 
 ```
-🎨 Storybook · 🎭 Playwright report ✅
+🎨 Storybook · 🎭 Playwright report
 ```
 
 ## Inputs
